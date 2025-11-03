@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Writoworks — Human‑Written, Ethical Academic Support</title>
+  <meta name="description" content="Writoworks by Kajal Sharma — 100% human-written, ethical academic support. Triple quality checks, direct writer interaction, confidential." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#1E3A6E" />
+
+  <style>
+    /* Reset and Variables */
+    :root{
+      /* Brand palette */
+      --navy:#1E3A6E;          /* primary header/backgrounds */
+      --teal:#189791;          /* CTAs and highlights */
+      --gold:#C49143;          /* subtle accents only */
+      --white:#FFFFFF;         /* primary background */
+      --light:#F0F0F0;         /* section dividers */
+      --dark:#333333;          /* body text */
+      /* Layout tokens */
+      --radius:14px; --max:1140px; --pad:16px; --shadow:0 10px 30px rgba(0,0,0,.08);
+      --header-h:72px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--white); color:var(--dark);
+      font-family: "Open Sans","Lato", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+      padding-top:var(--header-h); /* fixed header offset */
+      position: relative; 
+      z-index: 1; 
+    }
+    
+    /* Logo Background as Blurry Watermark */
+    body::before {
+        content: "";
+        position: fixed; 
+        inset: 0; 
+        /* NOTE: Assuming 'LOGO.jpeg' is a valid, local path. Use a generic placeholder if not available. */
+        background-image: url('/LOGO.jpeg'); 
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: 70vh auto; 
+        background-attachment: fixed;
+        opacity: 0.3; 
+        filter: blur(1.5px); 
+        z-index: -1; 
+    }
+
+    /* Ensure main content elements are on top */
+    .container{max-width:var(--max); margin:0 auto; padding:0 var(--pad)}
+    header, main, footer, .sticky-cta, section, .container {
+        position: relative;
+        z-index: 2; 
+    }
+
+    /* Buttons */
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 12px; border-radius:8px; border:1px solid transparent; font-weight:600; text-decoration:none; transition:.15s ease} 
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--teal); color:#fff}
+    .btn-outline{background:transparent; border-color:rgba(255,255,255,.35); color:#fff}
+    .btn-ghost{background:transparent; color:#fff}
+    
+    /* Style for Navigation Icons */
+    .btn-ghost i, .btn-primary i, .btn-outline i {
+        font-style: normal; /* Remove italic effect for i tag (where emojis/icons are used) */
+        font-size: 1.1em;
+    }
+
+    /* Flag Icon Styling */
+    .flag-icon {
+        font-size: 1.2em; 
+        margin-right: 4px; 
+    }
+
+    /* Fixed header */
+    header.site-header{
+      position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index:1000;
+      background:var(--navy); border-bottom:1px solid rgba(255,255,255,.12); backdrop-filter:blur(6px);
+    }
+    .header-inner {
+        height: 100%;
+        display: flex;
+        align-items: center; /* Vertical alignment center for header content */
+        justify-content: space-between;
+        gap: 12px;
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 var(--pad);
+    }
+
+    .brand{display:flex; align-items:center; gap:12px}
+    /* NOTE: Assuming 'LOGO.jpeg' is available */
+    .logo-img{height:48px; width:auto; display:block; border-radius:8px; object-fit:contain} 
+    .brand-title{font-family:"Montserrat","Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial; font-weight:800; font-size:18px; color:#fff; line-height:1}
+
+    /* Mobile nav setup */
+    #nav-toggle{display:none}
+    .nav-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,.25);
+        color: #fff;
+        cursor: pointer;
+        margin-left: auto;
+    }
+    nav.nav {
+        display: none;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+    }
+    #nav-toggle:checked ~ nav.nav{display:flex}
+
+    /* Mobile navigation styles */
+    @media (max-width: 899px) {
+        nav.nav {
+            position: absolute;
+            top: var(--header-h);
+            left: 0;
+            right: 0;
+            background: var(--navy);
+            padding: 16px;
+            flex-direction: column;
+            width: 100%;
+            border-top: 1px solid rgba(255,255,255,.12);
+            box-shadow: 0 4px 12px rgba(0,0,0,.1);
+        }
+        
+        nav.nav a {
+            width: 100%;
+            justify-content: flex-start;
+        }
+    }
+
+    /* Desktop navigation styles (FIXED ALIGNMENT/COLORS) */
+    @media (min-width: 900px) {
+        .nav-toggle-btn {
+            display: none;
+        }
+        
+        nav.nav {
+            display: flex;
+            position: static;
+            padding: 0;
+            flex-direction: row;
+            background: none;
+            box-shadow: none;
+            align-items: center; /* Ensures the whole navigation bar is vertically centered */
+        }
+        
+        /* FIX: Ensures desktop nav links are vertically centered and consistently sized */
+        nav.nav a {
+            width: auto;
+            display: inline-flex;
+            align-items: center;
+            height: 40px; /* Consistent height for alignment */
+            padding: 0 10px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        /* FIX: Ensure ghost links have the correct color (white) */
+        nav.nav a.btn-ghost {
+            color: #fff;
+        }
+        
+        /* HIDE ICONS in the main GHOST links on desktop for a cleaner look */
+        nav.nav a.btn-ghost i {
+            display: none;
+        }
+    }
+
+    /* Typography */
+    h1,h2{font-family:"Montserrat","Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial; color:var(--navy)}
+    .h1{font-size:34px; margin:0 0 10px}
+    .h2{font-size:24px; margin:0 0 12px}
+    .lead{color:#4A4A4A}
+
+    /* Sections and Layout */
+    .hero{padding:36px 0}
+    .section{padding:32px 0; border-top:1px solid var(--light)}
+    .grid-2{display:grid; gap:18px}
+    .grid-3{display:grid; gap:18px}
+    @media(min-width:640px){ .grid-2{grid-template-columns:1fr 1fr} .grid-3{grid-template-columns:repeat(3,1fr)} }
+
+    .card{background:#fff; border:1px solid #e8e8e8; border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
+    .hero-card{background:#fff; border:1px solid #e9eef2; border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+
+    /* USP list marker accent */
+    .hero-card li::marker{color:var(--teal)}
+
+    /* Why Choose Us — single vertical line */
+    .why-vertical{display:flex; flex-direction:column; gap:10px}
+    .why-item{display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid #e8e8e8; background:#fff; border-radius:12px}
+
+    /* Steps */
+    .steps{list-style:none; padding:0; margin:0; display:grid; gap:10px}
+    .step{background:#fff; border:1px solid #e8e8e8; border-radius:12px; padding:12px}
+
+    /* Chips */
+    .chip-row{display:flex; flex-wrap:wrap; gap:10px; list-style:none; padding:0; margin:0}
+    .chip{padding:8px 12px; border-radius:999px; background:#f7fbfb; border:1px solid #d9efef; color:#0d5551}
+
+    /* Contact Form */
+    .contact-title-row{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:8px}
+    .consent-inline{display:inline-flex; align-items:center; gap:10px; margin:0}
+    .contact-form{max-width:780px; background:#fff; border:1px solid #e8e8e8; border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .form-row{display:grid; gap:10px}
+    @media(min-width:680px){ .form-row.two{grid-template-columns:1fr 1fr} }
+    label{display:block; font-size:13px; color:#666; margin-bottom:6px}
+    input,select,textarea{width:100%; padding:10px 12px; border-radius:10px; border:1px solid #d9d9d9; background:#fff; color:var(--dark); font-size:14px}
+    textarea{resize:vertical}
+
+    /* Footer */
+    footer.site-footer{padding:20px 0; border-top:1px solid var(--light); background:#fff; color:var(--dark)}
+    .footer-grid{display:grid; gap:10px}
+    @media(min-width:700px){ .footer-grid{grid-template-columns:1fr auto} }
+    .footer-links{display:flex; gap:12px; flex-wrap:wrap}
+
+    /* Sticky mobile CTA */
+    .sticky-cta{position:fixed; left:0; right:0; bottom:0; display:flex; gap:8px; padding:10px var(--pad); background:linear-gradient(0deg, rgba(0,0,0,0.07), transparent)}
+    .sticky-cta .bar{display:flex; gap:8px; width:100%; background:#fff; border:1px solid #e8e8e8; border-radius:14px; padding:8px; box-shadow:var(--shadow)}
+    @media(min-width:900px){ .sticky-cta{display:none} }
+
+    .hero-visual{width:100%;height:auto;border-radius:var(--radius);display:block}
+
+    /* --- Services: hover image preview --- */
+    .service-card{
+      position:relative; overflow:hidden; cursor:pointer; 
+      min-height:220px; 
+      background:#fff; border:1px solid #e8e8e8; border-radius:var(--radius); padding:16px; box-shadow:var(--shadow);
+      transition: box-shadow .2s ease, transform .2s ease;
+      text-decoration: none; 
+      color: var(--dark); 
+    }
+    .service-card:hover{
+      transform: translateY(-2px); 
+      box-shadow: 0 12px 35px rgba(0,0,0,.15); 
+      color: var(--dark); 
+    }
+    .service-card .content{position:relative; z-index:2}
+    .service-card .desc{font-size:13px; color:#666}
+
+    /* Icon for when not hovering */
+    .service-card .initial-icon {
+        height: 56px;
+        width: 56px;
+        margin-bottom: 12px;
+        /* NOTE: Assuming 'LOGO.jpeg' is available */
+        content: url('/LOGO.jpeg'); 
+        object-fit: contain;
+        border-radius: 8px;
+        transition: opacity .25s ease, height .25s ease, margin .25s ease;
+    }
+
+    /* Hide the initial icon on hover */
+    .service-card:hover .initial-icon,
+    .service-card:focus-within .initial-icon {
+        opacity: 0;
+        height: 0;
+        margin-bottom: 0;
+    }
+
+    /* preview layer uses per-card CSS variable --img */
+    .service-card .preview{
+      position:absolute; inset:0;
+      background: top center / cover no-repeat;
+      background-image: var(--img);
+      opacity:0; transform:scale(1.04);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    /* subtle dark gradient for text legibility */
+    .service-card .veil{
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.7) 100%); 
+      opacity:0; transition:opacity .25s ease;
+      z-index:1; 
+    }
+
+    /* reveal on hover/focus-within for keyboard accessibility */
+    .service-card:hover .preview,
+    .service-card:focus-within .preview{ opacity:1; transform:scale(1) } 
+    .service-card:hover .veil,
+    .service-card:focus-within .veil{ opacity:1 }
+
+    .service-card:hover strong,
+    .service-card:hover .desc,
+    .service-card:focus-within strong,
+    .service-card:focus-within .desc{ color:#fff } 
+    
+    .service-card .content{
+        transition: color .25s ease;
+        display: block;
+    }
+    .service-card:hover .content{
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end; 
+        height: 100%;
+        padding-top: 16px; 
+    }
+    .service-card strong{
+        font-size: 1.1em; 
+    }
+    .service-card:hover strong{
+        font-size: 1.3em; 
+        margin-bottom: 4px;
+    }
+    .service-card:hover .desc{
+        font-size: 15px; 
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <!-- NOTE: Assuming 'LOGO.jpeg' is available -->
+        <img class="logo-img" src="/LOGO.jpeg" alt="Writoworks by Kajal Sharma logo" />
+        <div class="brand-title">Writoworks</div>
+        </div>
+
+      <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation" />
+      <label for="nav-toggle" class="nav-toggle-btn" aria-controls="site-nav" aria-expanded="false">
+        ☰
+      </label>
+
+      <nav id="site-nav" class="nav" aria-label="Main navigation">
+        <!-- Nav Links - All are now vertically centered and share the same white font color on desktop -->
+        <a class="btn btn-ghost" href="#home"><i>🏠</i> Home</a>
+        <a class="btn btn-ghost" href="#about"><i>💡</i> About</a>
+        <a class="btn btn-ghost" href="#services"><i>📚</i> Services</a>
+        <a class="btn btn-ghost" href="#process"><i>⚙️</i> Process</a> 
+        <a class="btn btn-ghost" href="#testimonials"><i>💬</i> Testimonials</a>
+        <a class="btn btn-ghost" href="#faqs"><i>❓</i> FAQs</a>
+        <a class="btn btn-outline" href="#contact"><i>📝</i> Quote</a>
+        <a class="btn btn-primary" href="https://wa.me/919950088123" rel="noopener"><i>💬</i> WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container grid-2">
+        <div>
+          <h1 class="h1">Human‑Written, Ethical Academic Support</h1>
+          <p class="lead">Clarity and trust can coexist with 100% human-written guidance, triple quality checks, and direct writer interaction.</p>
+          
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn btn-primary" href="#contact">Get a Quote</a>
+            <a class="btn btn-primary" href="mailto:info@writoworks.com">Email Us</a>
+            <a class="btn btn-primary" href="#services">Our Services</a>
+          </div>
+          <!-- Flag icons for countries -->
+          <p class="small" style="color:#666; margin-top:10px">Serving students across <span class="flag-icon">🇬🇧</span> UK, <span class="flag-icon">🇦🇺</span> Australia, <span class="flag-icon">🇳🇿</span> New Zealand, <br> <span class="flag-icon">🇩🇪</span> Germany, <span class="flag-icon">🇺🇸</span> USA.</p>
+          
+        </div>
+
+        <aside class="hero-card">
+          <!-- NOTE: Assuming 'Students collaborating on laptops.jpg' is available -->
+          <img class="hero-visual" src="/Students collaborating on laptops.jpg" alt="Students collaborating on laptops">
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container grid-2">
+        <div>
+          <h2 class="h2">About Us</h2>
+          <p>Writoworks by Kajal Sharma is an academic writing and content support company built on one simple idea — clarity and trust can coexist.</p>
+          <p>We help students across the UK, Australia, New Zealand, Germany, and the USA achieve academic excellence through honest, plagiarism‑free, and ethically guided support.</p>
+        </div>
+        <div class="card">
+          <strong>Founder’s Note</strong>
+          <blockquote style="margin:10px 0">“Writoworks was built from real experience — from understanding deadlines, stress, and the value of genuine support.”</blockquote>
+          <div style="font-size:13px; color:#666">— Kajal Sharma, Founder & CEO</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="h2">Our Services</h2>
+        <div class="grid-3">
+          
+          <!-- NOTE: Assuming all image paths are available for service cards -->
+          <a class="service-card" href="#contact" style="--img: url('/Assignments.jpg')" aria-label="Get a quote for Assignments">
+            <div class="preview"></div>
+            <div class="veil"></div>
+            <div class="content">
+              <div class="initial-icon" role="img" aria-label="Writoworks logo icon"></div>
+              <strong>Assignments</strong>
+              <div class="desc">All subjects</div>
+            </div>
+          </a>
+
+          <a class="service-card" href="#contact" style="--img: url('/Dissertations & Theses.jpg')" aria-label="Get a quote for Dissertations & Theses">
+            <div class="preview"></div>
+            <div class="veil"></div>
+            <div class="content">
+              <div class="initial-icon" role="img" aria-label="Writoworks logo icon"></div>
+              <strong>Dissertations & Theses</strong>
+              <div class="desc">End‑to‑end guidance</div>
+            </div>
+          </a>
+          
+          <a class="service-card" href="#contact" style="--img: url('/Research.jpg')" aria-label="Get a quote for Research Proposals">
+            <div class="preview"></div>
+            <div class="veil"></div>
+            <div class="content">
+              <div class="initial-icon" role="img" aria-label="Writoworks logo icon"></div>
+              <strong>Research Proposals</strong>
+              <div class="desc">Structured & persuasive</div>
+            </div>
+          </a>
+          
+          <a class="service-card" href="#contact" style="--img: url('/Essays & Reports.jpg')" aria-label="Get a quote for Essays & Reports">
+            <div class="preview"></div>
+            <div class="veil"></div>
+            <div class="content">
+              <div class="initial-icon" role="img" aria-label="Writoworks logo icon"></div>
+              <strong>Essays & Reports</strong>
+              <div class="desc">Clear, referenced work</div>
+            </div>
+          </a>
+          
+          <a class="service-card" href="#contact" style="--img: url('/Case Studies.jpg')" aria-label="Get a quote for Case Studies">
+            <div class="preview"></div>
+            <div class="veil"></div>
+            <div class="content">
+              <div class="initial-icon" role="img" aria-label="Writoworks logo icon"></div>
+              <strong>Case Studies</strong>
+              <div class="desc">Analytical & original</div>
+            </div>
+          </a>
+          
+          <a class="service-card" href="#contact" style="--img: url('/Editing & Proofreading.jpg')" aria-label="Get a quote for Editing & Proofreading">
+            <div class="preview"></div>
+            <div class="veil"></div>
+            <div class="content">
+              <div class="initial-icon" role="img" aria-label="Writoworks logo icon"></div>
+              <strong>Editing & Proofreading</strong>
+              <div class="desc">Formatting & citations</div>
+            </div>
+          </a>
+          
+          <a class="service-card" href="#contact" style="--img: url('/Turnitin‑Safe Paraphrasing.jpg')" aria-label="Get a quote for Turnitin‑Safe Paraphrasing">
+            <div class="preview"></div>
+            <div class="veil"></div>
+            <div class="content">
+              <div class="initial-icon" role="img" aria-label="Writoworks logo icon"></div>
+              <strong>Turnitin‑Safe Paraphrasing</strong>
+              <div class="desc">Clarity without plagiarism</div>
+            </div>
+          </a>
+          
+          <a class="service-card" href="#contact" style="--img: url('/Presentations.jpg')" aria-label="Get a quote for Presentations">
+            <div class="preview"></div>
+            <div class="veil"></div>
+            <div class="content">
+              <div class="initial-icon" role="img" aria-label="Writoworks logo icon"></div>
+              <strong>Presentations</strong>
+              <div class="desc">Effective slide decks</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <h2 class="h2">How We Work</h2>
+        <ol class="steps">
+          <li class="step">Consultation: Understand your topic, university guidelines, and needs.</li>
+          <li class="step">Planning: Assign the perfect subject expert.</li>
+          <li class="step">Drafting: Human‑written content tailored for clarity and originality.</li>
+          <li class="step">Quality Review: Multi‑step proofreading and plagiarism scan.</li>
+          <li class="step">Delivery: On time, every time — with complete transparency.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container">
+        <h2 class="h2">Why Choose Us</h2>
+        <div class="why-vertical" role="list">
+          <div class="why-item" role="listitem">Ethical approach that builds your academic credibility</div>
+          <div class="why-item" role="listitem">Experienced team of global writers and editors</div>
+          <div class="why-item" role="listitem">Affordable, student‑friendly pricing</div>
+          <div class="why-item" role="listitem">24/7 responsive support</div>
+          <div class="why-item" role="listitem">High satisfaction rate among students from top universities</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="universities">
+      <div class="container">
+        <h2 class="h2">Our Students Belong To</h2>
+        <ul class="chip-row">
+          <li class="chip">University of Greenwich</li>
+          <li class="chip">University of Melbourne</li>
+          <li class="chip">Monash University</li>
+          <li class="chip">University of Auckland</li>
+          <li class="chip">University of Manchester</li>
+          <li class="chip">Deakin University</li>
+          <li class="chip">University of Birmingham</li>
+          <li class="chip">University of Toronto</li>
+          <li class="chip">…and many more</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="testimonials">
+      <div class="container">
+        <h2 class="h2">Testimonials</h2>
+        <div class="grid-2">
+          <div class="card"><blockquote style="margin:0">“Writoworks is the only service that actually listens. My dissertation got distinction thanks to their clarity.”</blockquote><div style="font-size:13px;color:#666;margin-top:6px">— Sara, UK</div></div>
+          <div class="card"><blockquote style="margin:0">“No fake promises, no bots — just real people who care about your work.”</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faqs">
+      <div class="container">
+        <h2 class="h2">FAQs</h2>
+        <details><summary>Do you use AI tools to write?</summary><p style="color:#666;margin:10px 0 0">Never. Every project is 100% human‑written and cross‑checked for authenticity.</p></details>
+        <details><summary>Are your services ethical?</summary><p style="color:#666;margin:10px 0 0">Yes. We provide model answers, drafts, and guidance to help students learn and improve.</p></details>
+        <details><summary>Can I talk to my writer directly?</summary><p style="color:#666;margin:10px 0 0">Absolutely. Transparency and communication are part of our process.</p></details>
+        <details><summary>How do you ensure quality?</summary><p style="color:#666;margin:10px 0 0">Each document goes through three review stages — research, writing, and final edit — before delivery.</p></details>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="container">
+        <h2 class="h2">Our Team</h2>
+        <div class="grid-3">
+          <div class="card"><strong>Kajal Sharma</strong><div style="font-size:13px;color:#666">Founder & CEO</div></div>
+          <div class="card"><strong>Senior Academic Editors</strong><div style="font-size:13px;color:#666">Subject experts across domains</div></div>
+          <div class="card"><strong>Writers’ Circle</strong><div style="font-size:13px;color:#666">100% human professionals</div></div>
+          <div class="card"><strong>Client Relations Team</strong><div style="font-size:13px;color:#666">Your 24/7 bridge to clarity and support</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-title-row">
+          <h2 class="h2">Get a Fast Quote</h2>
+        </div>
+
+        <p class="small" style="color:#666;margin:0 0 10px">We respect your privacy. Your details are used only to provide a quote and will not be shared.</p>
+
+        <form id="contact-form" class="contact-form" method="post" action="#" aria-label="Lead capture form" novalidate>
+          <div class="form-row two" style="margin-bottom:10px">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="full_name" type="text" required placeholder="Your name" autocomplete="name">
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-row two" style="margin-bottom:10px">
+            <div>
+              <label for="phone">Phone / WhatsApp</label>
+              <input id="phone" name="phone" type="tel" placeholder="+91 9xxxxxxxxx" autocomplete="tel">
+            </div>
+            <div>
+              <label for="university">University</label>
+              <input id="university" name="university" type="text" placeholder="e.g. University of Manchester" autocomplete="organization">
+            </div>
+          </div>
+
+          <div class="form-row two" style="margin-bottom:10px">
+            <div>
+              <label for="service">Service required</label>
+              <select id="service" name="service" aria-label="Service required">
+                <option value="Assignments">Assignments (All Subjects)</option>
+                <option value="Dissertations & Theses">Dissertations & Theses</option>
+                <option value="Research Proposal">Research Proposal</option>
+                <option value="Essays & Reports">Essays & Reports</option>
+                <option value="Case Studies">Case Studies</option>
+                <option value="Editing & Proofreading">Editing & Proofreading</option>
+                <option value="Turnitin-Safe Paraphrasing">Turnitin‑Safe Paraphrasing</option>
+                <option value="Presentations">Presentations</option>
+              </select>
+            </div>
+            <div>
+              <label for="deadline">Deadline / Timeline</label>
+              <input id="deadline" name="deadline" type="text" placeholder="e.g. 10 Aug 2025 or 48 hours">
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px">
+            <label for="brief">Brief / Instructions (paste text or send via WhatsApp)</label>
+            <textarea id="brief" name="brief" rows="4" placeholder="Paste assignment brief, word count, marking rubric..."></textarea>
+          </div>
+
+          <div class="consent-inline" style="margin-bottom:10px">
+            <input id="consent" name="consent" type="checkbox" required aria-required="true">
+            <label for="consent" style="margin:0">I agree to be contacted about my inquiry. I have read the <a href="#privacy">Privacy Policy</a>.</label>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+            <button class="btn btn-primary" type="submit" id="submit-btn">Request Quote (Email)</button>
+            <a class="btn" style="border:1px solid #d9d9d9; color:var(--navy)" id="wa-link" href="https://wa.me/919950088123" rel="noopener">WhatsApp</a>
+            <a class="btn" style="border:1px solid #d9d9d9; color:var(--navy)" href="tel:+919950088123">Call</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+        <div style="font-size:13px; color:#666">© 2025 Writoworks • Serving <span class="flag-icon">🇬🇧</span> UK <span class="flag-icon">🇦🇺</span> Australia <span class="flag-icon">🇳🇿</span> New Zealand <span class="flag-icon">🇩🇪</span> Germany <span class="flag-icon">🇺🇸</span> USA</div>
+        
+      <div class="footer-links" style="font-size:13px">
+        <a href="mailto:info@writoworks.com" style="color:var(--navy)">info@writoworks.com</a><span aria-hidden="true">•</span>
+        <a href="tel:+919982483341" style="color:var(--navy)">+91 XXXXXXXXXX</a><span aria-hidden="true">•</span>
+        <a href="#home" style="color:var(--navy)">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" role="region" aria-label="Quick actions">
+    <div class="bar">
+      <a class="btn btn-primary" href="#contact" style="flex:1; justify-content:center">Get a Quote</a>
+      <a class="btn" style="border:1px solid #d9d9d9; color:var(--navy); flex:1; justify-content:center" href="https://wa.me/919982483341" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    // Self-contained JavaScript for handling the form submission via mailto
+    (function(){
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+
+      form.addEventListener('submit', function(ev){
+        ev.preventDefault();
+
+        var consent = form.querySelector('[name="consent"]');
+        if (!consent || !consent.checked) {
+          // Using console.error instead of alert() per instructions
+          console.error('Consent required: Please agree to be contacted.');
+          // In a real app, you would show a custom UI modal here.
+          return;
+        }
+
+        // collect values (trimmed)
+        function v(name){ var el = form.querySelector('[name="'+name+'"]'); return el ? String(el.value || '').trim() : ''; }
+        var data = {
+          'Full name': v('full_name'),
+          'Email': v('email'),
+          'Phone': v('phone'),
+          'University': v('university'),
+          'Service': v('service'),
+          'Deadline': v('deadline'),
+          'Brief': v('brief')
+        };
+
+        var subject = 'Writoworks Quote Request — ' + (data['Full name'] || 'New Lead');
+        var bodyLines = Object.keys(data).map(function(k){ return k + ': ' + data[k]; });
+        bodyLines.push('');
+        bodyLines.push('Consent: User agreed to be contacted.');
+
+        var mailto = 'mailto:info@writoworks.com'
+                   + '?subject=' + encodeURIComponent(subject)
+                   + '&body=' + encodeURIComponent(bodyLines.join('\n'));
+
+        // open user's mail client
+        window.location.href = mailto;
+      }, false);
+    })();
+    </script>
+</body>
+</html>
